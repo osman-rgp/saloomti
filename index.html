@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Saloomti ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+.card {
+    background: rgba(0,0,0,0.25);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 420px;
+}
+
+.name {
+    font-size: 36px;
+    font-weight: bold;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 0.7; }
+    50% { transform: translateY(-10px); opacity: 1; }
+    100% { transform: translateY(0); opacity: 0.7; }
+}
+
+.message {
+    font-size: 18px;
+    margin: 20px 0;
+}
+
+.countdown {
+    font-size: 16px;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    background: white;
+    color: #ff4f7a;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="name">✨ Saloomti ✨</div>
+
+    <div class="message" id="message"></div>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button onclick="newMessage()">Click for love 💕</button>
+
+    <p style="margin-top:15px;font-size:14px;">— Yours always ❤️</p>
+</div>
+
+<script>
+const messages = [
+    "I love you soooooo much baby thank you sm for lighting my world",
+    "Im gonna freaking kiss you uk why its because that I love youu",
+    "Ur literly my whole world baby you I love you sm wallahi",
+    "Hayati I love you sooooo much give me a kisssss",
+    "I love you soooooo much more you cant win the I love you thingy as long as I am alive",
+    "ur never getting rid of my annoying butt ur stuck with me forever",
+    "Saloomti ur literly my whole world I love you smm",
+    "MY BABBYYY I LOVE YOU SO FREAKING MUCH ISTG"
+];
+
+function newMessage() {
+    const random = Math.floor(Math.random() * messages.length);
+    document.getElementById("message").innerText = messages[random];
+}
+
+// Countdown since 25 December 2023
+const startDate = new Date(2023, 11, 25); // Month is 0-based
+
+function updateCountdown() {
+    const now = new Date();
+    let diff = now - startDate;
+
+    let seconds = Math.floor(diff / 1000);
+    let minutes = Math.floor(seconds / 60);
+    let hours = Math.floor(minutes / 60);
+    let days = Math.floor(hours / 24);
+
+    let years = Math.floor(days / 365);
+    days %= 365;
+    let months = Math.floor(days / 30);
+    days %= 30;
+
+    document.getElementById("countdown").innerText =
+        `We've been together for ${years} years, ${months} months, ${days} days ❤️`;
+}
+
+newMessage();
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
